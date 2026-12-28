@@ -105,12 +105,6 @@ export function ContactSection() {
                 >
                   {CONTACT_DETAILS.email}
                 </a>
-                <a
-                  href={`mailto:${CONTACT_DETAILS.altEmail}`}
-                  className="text-[0.96rem] text-[#bdbdbd] hover:text-[#ff2c21] transition-colors w-fit"
-                >
-                  {CONTACT_DETAILS.altEmail}
-                </a>
               </dd>
             </div>
 

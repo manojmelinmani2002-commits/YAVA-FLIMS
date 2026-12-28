@@ -1,4 +1,4 @@
-import { ALL_YOUTUBE_VIDEOS, type YouTubeVideoItem } from '../data/studioData';
+import { REELS_SHOWCASE_VIDEOS, type YouTubeVideoItem } from '../data/studioData';
 import { SpotlightCarousel } from './SpotlightCarousel';
 
 interface ReelsSlideProps {
@@ -16,7 +16,7 @@ export function ReelsSlide({ onPlayVideo }: ReelsSlideProps) {
           <div>
             <div className="inline-flex items-center gap-[1em] font-mono text-[0.78rem] uppercase tracking-[0.14em] text-[#e6e6e6] mb-2">
               <span className="slashes" aria-hidden="true" />
-              <span>Full showcase · {ALL_YOUTUBE_VIDEOS.length} edits</span>
+              <span>Full showcase · {REELS_SHOWCASE_VIDEOS.length} edits</span>
             </div>
             <h2
               id="reels-heading"
@@ -32,7 +32,7 @@ export function ReelsSlide({ onPlayVideo }: ReelsSlideProps) {
         </div>
 
         <SpotlightCarousel
-          videos={ALL_YOUTUBE_VIDEOS}
+          videos={REELS_SHOWCASE_VIDEOS}
           orientation="portrait"
           label="Scroll-stopping reels"
           testId="reels-carousel"

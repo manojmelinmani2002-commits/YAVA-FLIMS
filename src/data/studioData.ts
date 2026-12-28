@@ -40,7 +40,6 @@ export interface ShowreelInfo {
 }
 
 export const STUDIO_EMAIL = 'manojmelinmani@gmail.com';
-export const STUDIO_ALT_EMAIL = 'manojmelinmani2002@gmail.com';
 export const STUDIO_OWNER = 'Manoj Melinmani';
 export const STUDIO_LOCATION = 'India · Working worldwide';
 export const FPS = 24;
@@ -170,7 +169,7 @@ export const REELS_VIDEOS: YouTubeVideoItem[] = [
   },
 ];
 
-export const CINEMATIC_VIDEOS: YouTubeVideoItem[] = [
+const ARCHIVED_REELS_FROM_CINEMATIC: YouTubeVideoItem[] = [
   {
     id: 'slovenia-austria',
     youtubeId: 'vb3PKFU-tik',
@@ -251,8 +250,156 @@ export const CINEMATIC_VIDEOS: YouTubeVideoItem[] = [
   },
 ];
 
-export const ALL_YOUTUBE_VIDEOS: YouTubeVideoItem[] = [
+export const REELS_SHOWCASE_VIDEOS: YouTubeVideoItem[] = [
   ...REELS_VIDEOS,
+  ...ARCHIVED_REELS_FROM_CINEMATIC,
+];
+
+export const CINEMATIC_VIDEOS: YouTubeVideoItem[] = [
+  {
+    id: 'restaurant-fx3',
+    youtubeId: 'yg5-f1y_rO0',
+    title: 'Restaurant Film — FX3',
+    rawTitle: 'Cinematic Restaurant Video — Sony FX3 & Sony GM 35mm f1.4',
+    category: 'cinematic',
+    categoryLabel: 'Commercial Film',
+    orientation: 'landscape',
+    durationLabel: '16:9',
+    line: 'Landscape cut · Sony FX3 & 35mm GM restaurant showcase',
+    ask: 'Brand or product ad',
+    thumbnail: ytThumb('yg5-f1y_rO0', 'landscape'),
+    fallbackThumbnail: ytFallbackThumb('yg5-f1y_rO0'),
+    sourceUrl: 'https://youtu.be/yg5-f1y_rO0',
+    featured: true,
+  },
+  {
+    id: 'irvine-luxury-estate',
+    youtubeId: 'uxQUZLuSvuc',
+    title: 'Irvine Luxury Estate',
+    rawTitle: 'Cinematic Luxury Real Estate Tour — Irvine, Sony FX3 & DJI Mavic 2 Pro',
+    category: 'cinematic',
+    categoryLabel: 'Real Estate Film',
+    orientation: 'landscape',
+    durationLabel: '16:9',
+    line: 'Landscape cut · Irvine luxury estate and aerial drone tour',
+    ask: 'Brand or product ad',
+    thumbnail: 'https://i.ytimg.com/vi/uxQUZLuSvuc/sddefault.jpg',
+    fallbackThumbnail: ytFallbackThumb('uxQUZLuSvuc'),
+    sourceUrl: 'https://youtu.be/uxQUZLuSvuc',
+    featured: true,
+  },
+  {
+    id: 'wide-angle-home-tour',
+    youtubeId: 'rWiZxTD794w',
+    title: 'Wide-Angle Home Tour',
+    rawTitle: 'Cinematic Real Estate Tour — Sony FX3 & 10mm Laowa',
+    category: 'cinematic',
+    categoryLabel: 'Real Estate Film',
+    orientation: 'landscape',
+    durationLabel: '16:9',
+    line: 'Landscape cut · Ultra-wide 10mm architectural walkthrough',
+    ask: 'Brand or product ad',
+    thumbnail: 'https://i.ytimg.com/vi/rWiZxTD794w/sddefault.jpg',
+    fallbackThumbnail: ytFallbackThumb('rWiZxTD794w'),
+    sourceUrl: 'https://youtu.be/rWiZxTD794w',
+    featured: true,
+  },
+  {
+    id: 'power-of-color-grading',
+    youtubeId: 'sRoJzawx2tw',
+    title: 'Power of Color Grading',
+    rawTitle: 'Power of Color Grading',
+    category: 'cinematic',
+    categoryLabel: 'Color Grade',
+    orientation: 'landscape',
+    durationLabel: '16:9',
+    line: 'Landscape cut · Before-and-after look development showcase',
+    ask: 'YouTube video',
+    thumbnail: ytThumb('sRoJzawx2tw', 'landscape'),
+    fallbackThumbnail: ytFallbackThumb('sRoJzawx2tw'),
+    sourceUrl: 'https://youtu.be/sRoJzawx2tw',
+    featured: true,
+  },
+  {
+    id: 'sarva-vallabha',
+    youtubeId: '12x0hdfihS4',
+    title: 'Sarva Vallabha',
+    rawTitle: 'Sarva Vallabha (ಸರ್ವ ವಲ್ಲಭಾ) | Supriya Shetty | SSP Ministry',
+    category: 'cinematic',
+    categoryLabel: 'Music Video',
+    orientation: 'landscape',
+    durationLabel: '16:9',
+    line: 'Landscape cut · Cinematic worship music video edit and grade',
+    ask: 'YouTube video',
+    thumbnail: ytThumb('12x0hdfihS4', 'landscape'),
+    fallbackThumbnail: ytFallbackThumb('12x0hdfihS4'),
+    sourceUrl: 'https://youtu.be/12x0hdfihS4',
+    featured: true,
+  },
+  {
+    id: 'thanksgiving-service-2026',
+    youtubeId: 'dV1sEV7kQdI',
+    title: 'Thanksgiving Service 2026',
+    rawTitle: 'Thanksgiving Service 2026 — Worship, Testimony, Healing Prayer & Word of God',
+    category: 'cinematic',
+    categoryLabel: 'Event Film',
+    orientation: 'landscape',
+    durationLabel: '16:9',
+    line: 'Landscape cut · Multi-segment event film with clean audio flow',
+    ask: 'YouTube video',
+    thumbnail: ytThumb('dV1sEV7kQdI', 'landscape'),
+    fallbackThumbnail: ytFallbackThumb('dV1sEV7kQdI'),
+    sourceUrl: 'https://youtu.be/dV1sEV7kQdI',
+  },
+  {
+    id: 'thanksgiving-teaser',
+    youtubeId: 'J7IL9sVzxR4',
+    title: 'Thanksgiving Teaser',
+    rawTitle: 'ThanksGiving Teaser',
+    category: 'cinematic',
+    categoryLabel: 'Event Teaser',
+    orientation: 'landscape',
+    durationLabel: '16:9',
+    line: 'Landscape cut · High-energy promo teaser for live gathering',
+    ask: 'Brand or product ad',
+    thumbnail: 'https://i.ytimg.com/vi/J7IL9sVzxR4/sddefault.jpg',
+    fallbackThumbnail: ytFallbackThumb('J7IL9sVzxR4'),
+    sourceUrl: 'https://youtu.be/J7IL9sVzxR4',
+  },
+  {
+    id: '3d-ai-logo-animation',
+    youtubeId: 'JNu_DA85SRw',
+    title: '3D Logo Animation',
+    rawTitle: '3D AI Logo Animation',
+    category: 'cinematic',
+    categoryLabel: 'Motion Design',
+    orientation: 'landscape',
+    durationLabel: '16:9',
+    line: 'Landscape cut · 3D brand logo reveal and kinetic lighting',
+    ask: 'Brand or product ad',
+    thumbnail: ytThumb('JNu_DA85SRw', 'landscape'),
+    fallbackThumbnail: ytFallbackThumb('JNu_DA85SRw'),
+    sourceUrl: 'https://youtu.be/JNu_DA85SRw',
+  },
+  {
+    id: 'ssp-thanksgiving-edit',
+    youtubeId: 'XMUFdUgEkLQ',
+    title: 'SSP Thanksgiving Edit',
+    rawTitle: 'SSP Thanks Giving Edit',
+    category: 'cinematic',
+    categoryLabel: 'Event Highlight',
+    orientation: 'landscape',
+    durationLabel: '16:9',
+    line: 'Landscape cut · SSP Thanksgiving highlight reel edit',
+    ask: 'YouTube video',
+    thumbnail: ytFallbackThumb('XMUFdUgEkLQ'),
+    fallbackThumbnail: ytFallbackThumb('XMUFdUgEkLQ'),
+    sourceUrl: 'https://youtu.be/XMUFdUgEkLQ',
+  },
+];
+
+export const ALL_YOUTUBE_VIDEOS: YouTubeVideoItem[] = [
+  ...REELS_SHOWCASE_VIDEOS,
   ...CINEMATIC_VIDEOS,
 ];
 
@@ -341,7 +488,6 @@ export const CONTACT_DETAILS = {
   owner: STUDIO_OWNER,
   role: 'Founder & Lead Video Editor',
   email: STUDIO_EMAIL,
-  altEmail: STUDIO_ALT_EMAIL,
   location: STUDIO_LOCATION,
   turnaround: 'First cut typically in 24–72 hours',
   availability: 'Open for trials, one-off edits & monthly retainers',

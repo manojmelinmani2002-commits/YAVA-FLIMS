@@ -9,14 +9,14 @@ export function CinematicSlide({ onPlayVideo }: CinematicSlideProps) {
   return (
     <section
       aria-labelledby="cinematic-heading"
-      className="min-h-[100svh] flex flex-col justify-center bg-[#080808] border-t border-[#262626] shadow-[0_-28px_72px_rgba(0,0,0,0.92)] pt-[calc(var(--mast)+1rem)] pb-[clamp(2rem,3.5vw,3.5rem)] overflow-x-clip"
+      className="min-h-[100svh] flex flex-col justify-center bg-[#080808] border-t border-[#262626] shadow-[0_-28px_72px_rgba(0,0,0,0.92)] pt-[calc(var(--mast)+0.75rem)] pb-[clamp(1.25rem,2.5vw,2.25rem)] overflow-x-clip"
     >
       <div className="wrap">
-        <div className="relative z-20 flex items-end justify-between gap-8 mb-[clamp(1rem,1.8vw,1.6rem)] max-[720px]:flex-col max-[720px]:items-start max-[720px]:gap-2">
+        <div className="relative z-20 flex items-end justify-between gap-8 mb-[clamp(0.65rem,1.2vw,1.1rem)] max-[720px]:flex-col max-[720px]:items-start max-[720px]:gap-1.5">
           <div>
             <div className="inline-flex items-center gap-[1em] font-mono text-[0.78rem] uppercase tracking-[0.14em] text-[#e6e6e6] mb-2">
               <span className="slashes" aria-hidden="true" />
-              <span>Widescreen edits · 16:9</span>
+              <span>Widescreen edits · {CINEMATIC_VIDEOS.length} films</span>
             </div>
             <h2
               id="cinematic-heading"
@@ -27,8 +27,7 @@ export function CinematicSlide({ onPlayVideo }: CinematicSlideProps) {
           </div>
 
           <p className="text-[0.96rem] text-[#bdbdbd] max-w-[38ch] leading-[1.45]">
-            Travel films, launch teasers and founder stories shaped in landscape 16:9 for YouTube
-            and commercial campaigns.
+            Commercial films, color grades, music videos and event edits shaped in widescreen 16:9.
           </p>
         </div>
 

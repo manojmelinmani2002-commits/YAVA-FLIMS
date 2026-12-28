@@ -45,6 +45,15 @@ function CardThumb({ video }: CardThumbProps) {
       decoding="async"
       draggable={false}
       referrerPolicy="no-referrer"
+      onLoad={(e) => {
+        if (e.currentTarget.naturalWidth <= 120) {
+          if (imgSrc !== video.fallbackThumbnail) {
+            setImgSrc(video.fallbackThumbnail);
+          } else {
+            setFailed(true);
+          }
+        }
+      }}
       onError={() => {
         if (imgSrc !== video.fallbackThumbnail) {
           setImgSrc(video.fallbackThumbnail);

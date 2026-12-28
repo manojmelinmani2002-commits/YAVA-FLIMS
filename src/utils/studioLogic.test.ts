@@ -16,7 +16,7 @@ import {
   wrapCarouselIndex,
   getCircularOffset,
 } from './studioLogic';
-import { ALL_YOUTUBE_VIDEOS, CINEMATIC_VIDEOS, REELS_VIDEOS, SELECTED_CUTS, STUDIO_EMAIL } from '../data/studioData';
+import { ALL_YOUTUBE_VIDEOS, CINEMATIC_VIDEOS, REELS_SHOWCASE_VIDEOS, REELS_VIDEOS, SELECTED_CUTS, STUDIO_EMAIL } from '../data/studioData';
 
 test('formatTimecode renders 24fps MM:SS:FF accurately', () => {
   assert.equal(formatTimecode(0), '00:00:00');
@@ -59,8 +59,23 @@ test('video catalogs have unique YouTube IDs and filter correctly', () => {
   assert.equal(REELS_VIDEOS.length, 6);
   assert.equal(REELS_VIDEOS[0].id, 'agent-negotiation');
   assert.equal(REELS_VIDEOS[4].id, 'iffi-bts');
-  assert.equal(CINEMATIC_VIDEOS.length, 5);
-  assert.equal(dedupeVideosById(ALL_YOUTUBE_VIDEOS).length, 11);
+  assert.equal(REELS_SHOWCASE_VIDEOS.length, 11);
+  assert.equal(CINEMATIC_VIDEOS.length, 9);
+  assert.deepEqual(
+    CINEMATIC_VIDEOS.map((v) => v.youtubeId),
+    [
+      'yg5-f1y_rO0',
+      'uxQUZLuSvuc',
+      'rWiZxTD794w',
+      'sRoJzawx2tw',
+      '12x0hdfihS4',
+      'dV1sEV7kQdI',
+      'J7IL9sVzxR4',
+      'JNu_DA85SRw',
+      'XMUFdUgEkLQ',
+    ]
+  );
+  assert.equal(dedupeVideosById(ALL_YOUTUBE_VIDEOS).length, 20);
   assert.equal(filterVideos(SELECTED_CUTS, 'all').length, SELECTED_CUTS.length);
   assert.ok(filterVideos(SELECTED_CUTS, 'reels').every((v) => v.category === 'reels'));
   assert.ok(filterVideos(SELECTED_CUTS, 'cinematic').every((v) => v.category === 'cinematic'));
