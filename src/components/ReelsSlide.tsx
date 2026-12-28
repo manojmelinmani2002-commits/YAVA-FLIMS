@@ -111,27 +111,27 @@ export function ReelsSlide({ onPlayVideo }: ReelsSlideProps) {
         data-testid="reels-desktop-split"
         tabIndex={0}
         onKeyDown={handleKeyDown}
-        className="wrap hidden min-[1024px]:grid grid-cols-[minmax(0,490px)_auto] justify-between items-center gap-10 lg:gap-14 xl:gap-20 min-[1280px]:pr-4 xl:pr-6 focus:outline-none"
+        className="wrap hidden min-[1024px]:grid grid-cols-[minmax(0,1fr)_auto] items-center gap-7 lg:gap-9 xl:gap-11 focus:outline-none"
       >
-        {/* LEFT COLUMN: Heading and 3x2 small B&W grid + View more */}
+        {/* LEFT COLUMN: Heading and spacious 3x2 B&W grid + View more */}
         <div className="flex flex-col gap-5 min-w-0">
           <div>
-            <div className="inline-flex items-center gap-[1em] font-mono text-[0.78rem] uppercase tracking-[0.14em] text-[#e6e6e6] mb-1.5">
+            <div className="inline-flex items-center gap-[1em] font-mono text-[0.8rem] uppercase tracking-[0.14em] text-[#e6e6e6] mb-2">
               <span className="slashes" aria-hidden="true" />
               <span>Full showcase · {total} edits</span>
             </div>
             <h2
               id="reels-heading"
-              className="font-display uppercase font-bold text-[clamp(2.4rem,3.4vw,3.95rem)] leading-[0.98] tracking-[-0.043em] -ml-[0.024em]"
+              className="font-display uppercase font-bold text-[clamp(2.5rem,3.9vw,4.5rem)] leading-[0.98] tracking-[-0.043em] -ml-[0.024em]"
             >
               Scroll-stopping <span className="text-[#ff2c21]">reels</span>.
             </h2>
           </div>
 
-          {/* Small 3x2 monochrome selector grid on the left side */}
+          {/* Spacious 3x2 monochrome selector grid filling the left column */}
           <div>
-            <div className="flex items-center justify-between gap-3 mb-2.5">
-              <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-[#8f8f8f]">
+            <div className="flex items-center justify-between gap-3 mb-3">
+              <span className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-[#9a9a9a]">
                 Select any reel to preview in color
               </span>
               {hiddenCount > 0 && (
@@ -140,7 +140,7 @@ export function ReelsSlide({ onPlayVideo }: ReelsSlideProps) {
                   data-testid="reels-desktop-view-more"
                   aria-expanded={showAllReels}
                   onClick={() => setShowAllReels((prev) => !prev)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[4px] bg-[#161616] border border-white/20 font-mono text-[0.68rem] uppercase tracking-[0.1em] text-[#f7f7f4] hover:border-[#ff2c21] hover:text-[#ff6b63] transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] bg-[#161616] border border-white/20 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-[#f7f7f4] hover:border-[#ff2c21] hover:text-[#ff6b63] transition-colors whitespace-nowrap shrink-0"
                 >
                   <span>{showAllReels ? 'Show less' : `View more (+${hiddenCount})`}</span>
                   {showAllReels ? (
@@ -154,7 +154,7 @@ export function ReelsSlide({ onPlayVideo }: ReelsSlideProps) {
 
             <div
               data-testid="reels-desktop-small-grid"
-              className="grid grid-cols-3 gap-2.5 w-full"
+              className="grid grid-cols-3 gap-3 lg:gap-3.5 w-full"
             >
               {visibleSideReels.map(({ video, index }) => (
                 <button
@@ -166,7 +166,7 @@ export function ReelsSlide({ onPlayVideo }: ReelsSlideProps) {
                     setActiveIndex(index);
                     setTilt({ rx: 0, ry: 0 });
                   }}
-                  className="group relative h-[clamp(142px,20.5svh,192px)] overflow-hidden rounded-[6px] bg-[#121212] ring-1 ring-white/12 text-left transition-all duration-300 hover:ring-[#ff2c21]/80 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(0,0,0,0.85)]"
+                  className="group relative h-[clamp(158px,22.5svh,214px)] overflow-hidden rounded-[7px] bg-[#121212] ring-1 ring-white/12 text-left transition-all duration-300 hover:ring-[#ff2c21]/80 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(0,0,0,0.85)]"
                 >
                   <ReelThumb
                     video={video}
@@ -176,10 +176,10 @@ export function ReelsSlide({ onPlayVideo }: ReelsSlideProps) {
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/88 via-black/15 to-transparent"
                   />
-                  <span className="absolute top-1.5 left-1.5 font-mono text-[0.62rem] tabular-nums text-white/65">
+                  <span className="absolute top-2 left-2 font-mono text-[0.66rem] tabular-nums text-white/70">
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <span className="absolute inset-x-2.5 bottom-2 text-[0.68rem] font-mono uppercase tracking-[0.06em] leading-[1.18] text-white/88 group-hover:text-white line-clamp-2">
+                  <span className="absolute inset-x-3 bottom-2.5 text-[0.74rem] font-mono uppercase tracking-[0.06em] leading-[1.2] text-white/90 group-hover:text-white line-clamp-2">
                     {video.title}
                   </span>
                 </button>
@@ -193,9 +193,9 @@ export function ReelsSlide({ onPlayVideo }: ReelsSlideProps) {
           <div className="flex items-center gap-6 lg:gap-7 xl:gap-8 shrink-0">
             <div
               data-testid="reels-desktop-active-info"
-              className="flex flex-col justify-center gap-3.5 w-[clamp(220px,20.5vw,296px)] min-w-0 border-l border-white/15 pl-6 lg:pl-7 py-2"
+              className="flex flex-col justify-center gap-3.5 w-[clamp(220px,19vw,274px)] min-w-0 border-l border-white/15 pl-6 lg:pl-7 py-2"
             >
-              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[0.78rem] uppercase tracking-[0.12em]">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[0.76rem] uppercase tracking-[0.12em]">
                 <span
                   data-testid="reels-desktop-counter"
                   className="tabular-nums text-white/70"
@@ -208,20 +208,20 @@ export function ReelsSlide({ onPlayVideo }: ReelsSlideProps) {
 
               <h3
                 data-testid="reels-desktop-active-title"
-                className="font-display uppercase font-bold text-[clamp(2rem,2.75vw,2.75rem)] leading-[0.95] tracking-[-0.032em] text-[#f7f7f4]"
+                className="font-display uppercase font-bold text-[clamp(1.95rem,2.55vw,2.6rem)] leading-[0.95] tracking-[-0.032em] text-[#f7f7f4]"
               >
                 {activeVideo.title}
               </h3>
 
-              <p className="text-[1rem] text-[#c7c7c7] leading-[1.5] max-w-[26ch]">
+              <p className="text-[0.98rem] text-[#c7c7c7] leading-[1.5] max-w-[26ch]">
                 {activeVideo.line}
               </p>
 
-              <div className="mt-1.5 flex flex-wrap items-center gap-3">
+              <div className="mt-1.5 flex flex-wrap items-center gap-2.5">
                 <button
                   type="button"
                   onClick={() => onPlayVideo(activeVideo)}
-                  className="inline-flex items-center gap-2.5 bg-[#dd2018] text-white font-bold text-[0.96rem] tracking-[-0.015em] min-h-[44px] px-5.5 py-2.5 rounded-[5px] transition-all duration-150 hover:bg-[#ff352a] active:scale-[0.97] whitespace-nowrap"
+                  className="inline-flex items-center gap-2.5 bg-[#dd2018] text-white font-bold text-[0.95rem] tracking-[-0.015em] min-h-[44px] px-5 py-2.5 rounded-[5px] transition-all duration-150 hover:bg-[#ff352a] active:scale-[0.97] whitespace-nowrap"
                 >
                   <PlayIcon className="w-4 h-4" />
                   <span>Watch clip</span>
