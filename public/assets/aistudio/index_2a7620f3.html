@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="YAVA edits reels, YouTube videos and ads for creators, brands and agencies. See our demo cuts or start with a $20 trial reel.">
+  <title>YAVA — Video Editing Studio</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="fonts/Oswald_700Bold.ttf" type="font/ttf" crossorigin>
+  <link rel="preload" as="image" href="assets/apex.webp">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="studio.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="mark" viewBox="0 0 188 45"><path transform="translate(3.9 .5) skewX(-5)" d="M 0 0 H 18 L 26 15 37 0 H 55 L 29 44 H 11 L 19.8 29.1 Z M 35 44 L 61 0 H 79 L 96 44 H 78 L 68 15 53 44 Z M 84 0 H 102 L 112 28 128 0 H 146 L 119 44 H 101 Z M 124 44 L 151 0 H 169 L 186 44 H 168 L 158 15 142 44 Z"/></symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path d="M5.2 3.6C5.2 2.44 6.52 1.95 7.36 2.45L21.08 10.77C22.03 11.34 22.03 12.7 21.08 13.27L7.36 21.55C6.52 22.04 5.2 21.56 5.2 20.4Z"/></symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z"/></symbol>
+      <symbol id="sound" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M3 9h4l5-4v14l-5-4H3zM15.8 8.2a5.3 5.3 0 0 1 0 7.6M18.6 5.4a9 9 0 0 1 0 13.2"/></g></symbol>
+      <symbol id="muted" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2z M16 9l6 6m-6 0 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6" stroke="currentColor" stroke-width="1.8" fill="none"/></symbol>
+      <symbol id="x" viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+    </defs>
+  </svg>
+  <a href="#work" class="skip">Skip to video samples</a>
+  <header class="masthead" id="top">
+    <div class="wrap headrow">
+      <a class="wordmark" href="#top" aria-label="YAVA home"><svg aria-hidden="true"><use href="#mark"/></svg></a>
+      <nav aria-label="Main" id="navigation">
+        <a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#faq">FAQ</a>
+      </nav>
+      <button class="btn start" data-project="Project enquiry">Start a project</button>
+      <button class="menu" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="image-stage" aria-hidden="true"><img src="assets/apex.webp" fetchpriority="high" alt=""></div>
+      <div class="wrap hero-wrap">
+        <div class="intro">
+          <div class="kicker"><i class="slashes" aria-hidden="true"></i> Video editing studio</div>
+          <h1 id="headline"><span>You shoot.</span><span>We edit.</span></h1>
+          <p>Reels, YouTube videos and ads for creators,<br class="wide-br"> brands and agencies.</p>
+          <div class="actions">
+            <button class="btn btn-red" id="watch"><svg aria-hidden="true"><use href="#play"/></svg>Play showreel</button>
+            <button data-project="Trial reel · $20" class="trial-link">Try a reel for $20</button>
+          </div>
+        </div>
+        <div class="player-controls" role="group" aria-label="Studio showreel controls">
+          <button aria-label="Play studio showreel" class="icon-btn" id="togglePlay"><svg><use href="#play"/></svg></button>
+          <span class="timecode now" aria-hidden="true">00:00:00</span>
+          <div class="timeline" style="--progress:0%">
+            <div class="ticks" aria-hidden="true"></div><div class="pin" aria-hidden="true"></div>
+            <input type="range" id="seek" aria-label="Seek through showreel" min="0" max="16" value="0" step="0.04166667" aria-valuetext="0 seconds of 16">
+          </div>
+          <span class="timecode total">00:16:00</span>
+          <button class="icon-btn" id="soundToggle" aria-label="Mute showreel" aria-pressed="false"><svg><use href="#sound"/></svg></button>
+          <button class="icon-btn" id="expandPlayer" aria-label="Open large showreel player"><svg><use href="#expand"/></svg></button>
+        </div>
+      </div>
+      <div class="hero-video" hidden>
+        <video playsinline preload="none" src="assets/showreel.mp4" aria-label="YAVA studio concept reel. A kinetic montage of motorsport, running, travel and fragrance imagery with instrumental music."></video>
+        <button class="icon-btn close-video" aria-label="Close showreel"><svg><use href="#x"/></svg></button>
+        <button class="bigplay" aria-label="Resume showreel"><svg><use href="#play"/></svg></button>
+        <p class="video-error" hidden>Playback unavailable. <a href="assets/showreel.mp4">Open the MP4 file</a></p>
+      </div>
+    </section>
+    <section class="wrap work" aria-labelledby="work">
+      <div class="section-heading">
+        <h2 id="work">Selected cuts<span>.</span></h2>
+        <div class="filters" role="group" aria-label="Filter concept edits">
+          <button aria-pressed="true" data-genre="all">All</button>
+          <button aria-pressed="false" data-genre="social">Social</button>
+          <button aria-pressed="false" data-genre="youtube">YouTube</button>
+          <button aria-pressed="false" data-genre="ads">Ads</button>
+        </div>
+      </div>
+      <div class="cuts">
+        <button class="film" data-film="pace" data-group="social" aria-label="Play Pace Run Club, an eight-second social campaign concept">
+          <span class="poster">
+            <img src="assets/cut-0.webp" alt="A runner in orange and mirrored sunglasses against a blue sky">
+            <span class="poster-play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            <span class="length">00:08</span>
+          </span>
+          <span class="caption"><strong>Pace Run Club</strong><span>Social campaign</span></span>
+        </button>
+        <button class="film" data-film="north" data-group="youtube" aria-label="Play Beyond the Fjord, an eight-second YouTube intro concept">
+          <span class="poster">
+            <img src="assets/cut-3.webp" alt="A hiker in yellow overlooking a deep blue fjord at sunrise">
+            <span class="poster-play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            <span class="length">00:08</span>
+          </span>
+          <span class="caption"><strong>Beyond the Fjord</strong><span>YouTube intro</span></span>
+        </button>
+        <button class="film" data-film="amber" data-group="ads" aria-label="Play Amber, an eight-second fragrance ad concept">
+          <span class="poster">
+            <img src="assets/cut-6.webp" alt="An amber fragrance bottle balanced on black volcanic stone">
+            <span class="poster-play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            <span class="length">00:08</span>
+          </span>
+          <span class="caption"><strong>Amber</strong><span>Product ad</span></span>
+        </button>
+      </div>
+      <p class="concept-note">Studio concepts made with AI-generated stills, motion graphics and original music.</p>
+    </section>
+    <section class="detail wrap divided" aria-labelledby="services">
+      <div><h2 id="services">What we edit<span>.</span></h2></div>
+      <div class="service-list">
+        <article><h3>Reels &amp; Shorts</h3><p>We pull the strongest moment forward, cut the pauses and time captions to your voice.</p></article>
+        <article><h3>YouTube videos</h3><p>We shape long takes into a clear story with B-roll, clean dialogue and a tight opening.</p></article>
+        <article><h3>Brand &amp; product ads</h3><p>We cut your footage around one selling point, then adapt the edit for each placement.</p></article>
+      </div>
+    </section>
+    <section id="process" class="process" aria-labelledby="process-heading">
+      <div class="wrap">
+        <h2 id="process-heading">How it works<span>.</span></h2>
+        <div class="steps">
+          <article><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 27V7h11l4 4h15v16H3ZM4 16h28"/></svg><h3>Send your footage</h3><p>Share a folder link, a reference and your deadline. We confirm the price and timing before editing.</p></article>
+          <article><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 10h6m5 0h17M4 18h17m6 0h5M4 26h10m6 0h12"/><circle cx="12" cy="10" r="2.7"/><circle cx="24" cy="18" r="2.7"/><circle cx="17" cy="26" r="2.7"/></svg><h3>Review the cut</h3><p>Watch the first version and send one list of notes with timestamps. We make the agreed changes.</p></article>
+          <article><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 6h28v23H4zM15 13l8 4.5-8 4.5Z"/></svg><h3>Get the final files</h3><p>Download the approved videos in the sizes and formats you need for each platform.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="detail wrap" aria-labelledby="faq">
+      <div><h2 id="faq">FAQ<span>.</span></h2></div>
+      <div class="faqs">
+        <details><summary>What does the $20 trial include?</summary><p>One vertical reel up to 30 seconds from your selected clips, with captions, basic sound cleanup and one round of changes. It’s a one-time introductory offer.</p></details>
+        <details><summary>How much do other edits cost?</summary><p>We quote each project based on footage length, the number of final videos and the graphics involved. Share your scope for a price before you commit.</p></details>
+        <details><summary>When can I get the first cut?</summary><p>Tell us your deadline and how much footage you have. We’ll agree on a first-cut date and leave time for feedback before you need to publish.</p></details>
+        <details><summary>Can you edit for my agency every month?</summary><p>Yes. Send your monthly volume, formats and examples of each brand’s style. We’ll plan a recurring edit schedule around your approval process.</p></details>
+      </div>
+    </section>
+    <section class="closer">
+      <div class="wrap bottom-inner">
+        <div><h2>Start with one reel.</h2><p>$20 for a vertical edit up to 30 seconds, with one revision.</p></div>
+        <button class="btn btn-dark" data-project="Trial reel · $20">Get my trial reel</button>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="wordmark" href="#top" aria-label="YAVA home"><svg><use href="#mark"/></svg></a>
+    <a class="contact" href="mailto:manojmelinmani@gmail.com">Email the studio</a>
+    <a class="to-top" href="#top">Back to top</a>
+  </footer>
+  <dialog id="cinema" aria-labelledby="filmTitle">
+    <div class="dialog-body film-body">
+      <div class="dialog-line"><span class="kicker"><i class="slashes"></i>Concept edit</span><button class="icon-btn dismiss" aria-label="Close video" autofocus><svg><use href="#x"/></svg></button></div>
+      <video controls playsinline preload="metadata" aria-label="Video sample with instrumental soundtrack"></video>
+      <div class="film-info"><div><h3 id="filmTitle">Studio reel</h3><p id="filmDetail"></p></div><button class="btn btn-red" data-project="Project enquiry">Start a project</button></div>
+    </div>
+  </dialog>
+  <dialog id="brief" aria-labelledby="briefTitle">
+    <div class="dialog-body">
+      <div class="dialog-line"><span class="kicker"><i class="slashes"></i>YAVA Studio</span><button class="icon-btn dismiss" aria-label="Close project brief"><svg><use href="#x"/></svg></button></div>
+      <h2 id="briefTitle">Start a project<span>.</span></h2>
+      <form id="briefForm">
+        <label for="format">What do you need?</label>
+        <div class="select-box"><select id="format" name="format">
+          <option>Project enquiry</option><option>Trial reel · $20</option><option>Reels &amp; Shorts</option>
+          <option>YouTube video</option><option>Brand or product ad</option><option>Monthly editing</option>
+        </select></div>
+        <p class="fine hint" hidden>One vertical reel up to 30 seconds. Includes captions, sound cleanup and one revision.</p>
+        <label for="notes">Project details <small>Optional</small></label>
+        <textarea id="notes" placeholder="Tell us about your footage, deadline or a reference you like." rows="4" maxlength="800"></textarea>
+        <div class="form-cta"><button type="submit" class="btn btn-red">Open email draft</button><button type="button" class="copy">Copy brief</button></div>
+        <div id="status" role="status" aria-live="polite"></div>
+        <textarea id="manual" aria-label="Copy this project brief" hidden readonly rows="4"></textarea>
+        <p class="fine">Review and send in your email app, or email <a href="mailto:manojmelinmani@gmail.com">manojmelinmani@gmail.com</a> directly.</p>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>

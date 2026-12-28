@@ -1,0 +1,6 @@
+{
+  "name": "YAVA — Video Editing Studio",
+  "description": "YAVA edits reels, YouTube videos and ads for creators, brands and agencies. See our demo cuts or start with a $20 trial reel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
