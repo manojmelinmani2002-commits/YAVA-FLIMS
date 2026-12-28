@@ -39,7 +39,7 @@ export interface ShowreelInfo {
   videoSrc: string;
 }
 
-export const STUDIO_EMAIL = 'manojmelinmani@gmail.com';
+export const STUDIO_EMAIL = 'yavafilms1@gmail.com';
 export const STUDIO_WHATSAPP = '8421620835';
 export const STUDIO_WHATSAPP_DISPLAY = '+91 84216 20835';
 export const STUDIO_WHATSAPP_URL = 'https://wa.me/918421620835';

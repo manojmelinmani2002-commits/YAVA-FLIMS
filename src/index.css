@@ -425,13 +425,15 @@ dialog.yava-cinema.portrait {
   }
   .hero-title {
     font-size: clamp(4.2rem, 16vw, 6.4rem);
-    line-height: 1.04;
+    line-height: 0.96;
     letter-spacing: -0.025em;
-    margin-top: 0.16em;
-    margin-bottom: 0.28em;
+    margin-top: 0.06em;
+    margin-bottom: 0.24em;
   }
   .hero-line-accent {
-    margin-top: 0.08em;
+    font-size: 1.24em;
+    line-height: 0.92;
+    margin-top: 0.03em;
   }
   .ruler-ticks {
     -webkit-mask-size: 265% 16px, 265% 7px;
