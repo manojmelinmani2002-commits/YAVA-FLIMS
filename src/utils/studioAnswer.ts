@@ -190,7 +190,7 @@ export function answerStudioQuestion(rawQuestion: string): StudioAnswer {
     };
   }
 
-  // 7. Contact / Email / Reach out
+  // 7. Contact / Email / WhatsApp / Reach out
   if (
     matchesAny(q, [
       'contact',
@@ -198,6 +198,10 @@ export function answerStudioQuestion(rawQuestion: string): StudioAnswer {
       'e-mail',
       'mail',
       'gmail',
+      'whatsapp',
+      'whats app',
+      'phone',
+      'number',
       'reach',
       'message',
       'call',
@@ -208,7 +212,7 @@ export function answerStudioQuestion(rawQuestion: string): StudioAnswer {
   ) {
     return {
       id: 'contact',
-      text: `You can reach ${CONTACT_DETAILS.owner} directly at ${CONTACT_DETAILS.email}, or fill out the project form in the Contact section on this site.`,
+      text: `You can reach ${CONTACT_DETAILS.owner} directly by email at ${CONTACT_DETAILS.email}, on WhatsApp at ${CONTACT_DETAILS.whatsapp}, or via the project form in the Contact section.`,
       actions: [{ type: 'scroll', label: 'Go to Contact', targetId: 'contact' }],
     };
   }

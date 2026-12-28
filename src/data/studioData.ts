@@ -40,6 +40,9 @@ export interface ShowreelInfo {
 }
 
 export const STUDIO_EMAIL = 'manojmelinmani@gmail.com';
+export const STUDIO_WHATSAPP = '8421620835';
+export const STUDIO_WHATSAPP_DISPLAY = '+91 84216 20835';
+export const STUDIO_WHATSAPP_URL = 'https://wa.me/918421620835';
 export const STUDIO_OWNER = 'Manoj Melinmani';
 export const STUDIO_LOCATION = 'India · Working worldwide';
 export const FPS = 24;
@@ -488,6 +491,9 @@ export const CONTACT_DETAILS = {
   owner: STUDIO_OWNER,
   role: 'Founder & Lead Video Editor',
   email: STUDIO_EMAIL,
+  whatsapp: STUDIO_WHATSAPP,
+  whatsappDisplay: STUDIO_WHATSAPP_DISPLAY,
+  whatsappUrl: STUDIO_WHATSAPP_URL,
   location: STUDIO_LOCATION,
   turnaround: 'First cut typically in 24–72 hours',
   availability: 'Open for trials, one-off edits & monthly retainers',

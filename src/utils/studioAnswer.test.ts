@@ -1,7 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { answerStudioQuestion } from './studioAnswer';
-import { CINEMATIC_VIDEOS, REELS_SHOWCASE_VIDEOS, STUDIO_EMAIL } from '../data/studioData';
+import {
+  CINEMATIC_VIDEOS,
+  REELS_SHOWCASE_VIDEOS,
+  STUDIO_EMAIL,
+  STUDIO_WHATSAPP,
+} from '../data/studioData';
 
 test('answers website name and about questions', () => {
   const nameAns = answerStudioQuestion('What is the name of the website?');
@@ -28,13 +33,17 @@ test('answers turnaround time and editing process questions', () => {
   assert.match(editAns.text, /Drive|Dropbox|first cut/i);
 });
 
-test('answers portfolio and contact email questions with live counts', () => {
+test('answers portfolio and contact email/WhatsApp questions with live counts', () => {
   const portfolioAns = answerStudioQuestion('Show me your reels and films');
   assert.ok(portfolioAns.text.includes(String(REELS_SHOWCASE_VIDEOS.length)));
   assert.ok(portfolioAns.text.includes(String(CINEMATIC_VIDEOS.length)));
 
   const emailAns = answerStudioQuestion('What is your contact email?');
   assert.ok(emailAns.text.includes(STUDIO_EMAIL));
+  assert.ok(emailAns.text.includes(STUDIO_WHATSAPP));
+
+  const waAns = answerStudioQuestion('WhatsApp number?');
+  assert.ok(waAns.text.includes(STUDIO_WHATSAPP));
 });
 
 test('handles empty and unknown questions gracefully', () => {

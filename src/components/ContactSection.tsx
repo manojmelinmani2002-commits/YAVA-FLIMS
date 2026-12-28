@@ -110,6 +110,31 @@ export function ContactSection() {
 
             <div className="py-5 flex flex-col gap-1">
               <dt className="font-mono text-[0.76rem] uppercase tracking-[0.14em] text-[#9e9e9e]">
+                WhatsApp
+              </dt>
+              <dd className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <a
+                  href={CONTACT_DETAILS.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid="contact-whatsapp-link"
+                  className="text-[1.15rem] font-bold text-[#f7f7f4] hover:text-[#ff2c21] transition-colors w-fit tabular-nums"
+                >
+                  {CONTACT_DETAILS.whatsapp}
+                </a>
+                <a
+                  href={CONTACT_DETAILS.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-[#9e9e9e] hover:text-[#ff2c21] transition-colors"
+                >
+                  Chat on WhatsApp ↗
+                </a>
+              </dd>
+            </div>
+
+            <div className="py-5 flex flex-col gap-1">
+              <dt className="font-mono text-[0.76rem] uppercase tracking-[0.14em] text-[#9e9e9e]">
                 Location &amp; turnaround
               </dt>
               <dd className="text-[1rem] text-[#f7f7f4]">

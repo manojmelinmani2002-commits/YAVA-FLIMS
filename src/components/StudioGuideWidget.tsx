@@ -208,13 +208,21 @@ export function StudioGuideWidget({ onOpenBrief, hidden = false }: StudioGuideWi
 
               <div className="shrink-0 border-t border-white/10 pt-2.5 flex flex-col gap-0.5">
                 <span className="font-mono text-[0.6rem] uppercase tracking-[0.12em] text-[#9e9e9e]">
-                  Direct Email
+                  Direct Email &amp; WhatsApp
                 </span>
                 <a
                   href={`mailto:${CONTACT_DETAILS.email}`}
                   className="font-bold text-[0.86rem] text-white hover:text-[#ff2c21] transition-colors w-fit"
                 >
                   {CONTACT_DETAILS.email}
+                </a>
+                <a
+                  href={CONTACT_DETAILS.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-[0.84rem] text-[#f7f7f4] hover:text-[#ff2c21] transition-colors w-fit tabular-nums"
+                >
+                  WhatsApp: {CONTACT_DETAILS.whatsapp}
                 </a>
                 <span className="text-[0.76rem] text-[#9e9e9e]">{CONTACT_DETAILS.location}</span>
               </div>
