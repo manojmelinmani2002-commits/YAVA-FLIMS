@@ -13,6 +13,7 @@ import { ProcessSection } from './components/ProcessSection';
 import { ReelsSlide } from './components/ReelsSlide';
 import { ServicesSection } from './components/ServicesSection';
 import { StackSlide } from './components/StackSlide';
+import { StudioGuideWidget } from './components/StudioGuideWidget';
 import {
   SHOWREEL,
   type BriefFormat,
@@ -22,47 +23,33 @@ import {
 export default function App() {
   const heroRef = useRef<HTMLElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [screening, setScreening] = useState(false);
-  const [exitSignal, setExitSignal] = useState(0);
-  const [muted, setMuted] = useState(false);
+  const [muted, setMuted] = useState(true);
   const [activeFilm, setActiveFilm] = useState<ActiveFilmModal | null>(null);
   const [briefOpen, setBriefOpen] = useState(false);
   const [briefFormat, setBriefFormat] = useState<BriefFormat>('Project enquiry');
 
-  // Sync body.screening class to hide masthead & intro during full-bleed reel
-  useEffect(() => {
-    document.body.classList.toggle('screening', screening);
-    return () => {
-      document.body.classList.remove('screening');
-    };
-  }, [screening]);
-
-  // Global Escape key closes menu or hero screening when dialogs are closed
+  // Global Escape key closes menu when dialogs are closed
   useEffect(() => {
     const handleKeydown = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
       if (activeFilm || briefOpen) return;
       if (menuOpen) {
         setMenuOpen(false);
-      } else if (screening) {
-        setExitSignal((n) => n + 1);
       }
     };
     document.addEventListener('keydown', handleKeydown);
     return () => document.removeEventListener('keydown', handleKeydown);
-  }, [activeFilm, briefOpen, menuOpen, screening]);
+  }, [activeFilm, briefOpen, menuOpen]);
 
   const handleOpenBrief = useCallback((format: BriefFormat) => {
     setMenuOpen(false);
     setActiveFilm(null);
-    setExitSignal((n) => n + 1);
     setBriefFormat(format);
     setBriefOpen(true);
   }, []);
 
   const handlePlayYouTube = useCallback((video: YouTubeVideoItem) => {
     setMenuOpen(false);
-    setExitSignal((n) => n + 1);
     setActiveFilm({
       key: video.id,
       name: video.title,
@@ -76,7 +63,6 @@ export default function App() {
 
   const handleExpandShowreel = useCallback((currentTime: number) => {
     setMenuOpen(false);
-    setExitSignal((n) => n + 1);
     setActiveFilm({
       key: 'showreel',
       name: SHOWREEL.name,
@@ -106,20 +92,14 @@ export default function App() {
       />
 
       <main className="relative bg-[#060606]">
-        {/* Slide 1: Cover Banner & Showreel */}
+        {/* Slide 1: Full-bleed looping showreel */}
         <StackSlide zIndex={10} flip={false}>
           <HeroSection
             sectionRef={heroRef}
             muted={muted}
             onToggleMute={() => setMuted((prev) => !prev)}
-            onOpenBrief={handleOpenBrief}
             onExpandShowreel={handleExpandShowreel}
-            screening={screening}
-            onScreeningChange={(active) => {
-              if (active) setMenuOpen(false);
-              setScreening(active);
-            }}
-            exitSignal={exitSignal}
+            pausedByModal={Boolean(activeFilm)}
           />
         </StackSlide>
 
@@ -171,6 +151,11 @@ export default function App() {
         open={briefOpen}
         initialFormat={briefFormat}
         onClose={() => setBriefOpen(false)}
+      />
+
+      <StudioGuideWidget
+        onOpenBrief={handleOpenBrief}
+        hidden={Boolean(activeFilm) || briefOpen}
       />
     </>
   );
