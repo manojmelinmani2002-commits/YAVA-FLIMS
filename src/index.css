@@ -557,6 +557,54 @@ dialog.yava-dialog[open] {
   box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
 }
 
+/* Subtle glowing & glittering accents next to the floating chat trigger */
+@keyframes guideHaloPulse {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.16);
+  }
+}
+
+@keyframes guideGlitter {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.55) rotate(0deg);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.18) rotate(22deg);
+  }
+  70% {
+    opacity: 0.7;
+    transform: scale(0.85) rotate(36deg);
+  }
+}
+
+@keyframes guideOrbitSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.guide-halo-pulse {
+  animation: guideHaloPulse 2.4s ease-in-out infinite;
+}
+
+.guide-orbit-ring {
+  animation: guideOrbitSpin 6s linear infinite;
+}
+
+.guide-glitter {
+  animation: guideGlitter 2.2s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

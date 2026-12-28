@@ -344,6 +344,57 @@ export function StudioGuideWidget({ onOpenBrief, hidden = false }: StudioGuideWi
           </span>
         )}
 
+        {/* Glowing halo + orbiting glint ring + glittering sparkles next to closed circle */}
+        {!open && (
+          <div
+            aria-hidden="true"
+            data-testid="studio-guide-glitter"
+            className="pointer-events-none absolute -inset-3 flex items-center justify-center"
+          >
+            {/* Soft breathing crimson outer glow */}
+            <span className="guide-halo-pulse absolute inset-1.5 rounded-full bg-[radial-gradient(circle,rgba(255,44,33,0.42)_0%,rgba(255,44,33,0.12)_52%,transparent_74%)]" />
+
+            {/* Subtle rotating luminous glint around the circle edge */}
+            <span
+              className="guide-orbit-ring absolute inset-2.5 rounded-full"
+              style={{
+                background:
+                  'conic-gradient(from 0deg, transparent 0deg 235deg, rgba(255,107,99,0.85) 285deg, rgba(255,255,255,0.95) 315deg, rgba(255,44,33,0.9) 340deg, transparent 360deg)',
+                WebkitMask: 'radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px))',
+                mask: 'radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px))',
+              }}
+            />
+
+            {/* Glittering 4-point star — upper left next to circle */}
+            <svg
+              viewBox="0 0 24 24"
+              className="guide-glitter absolute -top-1 left-0.5 w-3.5 h-3.5 text-[#fff4f2] drop-shadow-[0_0_6px_rgba(255,44,33,0.95)]"
+            >
+              <path
+                fill="currentColor"
+                d="M12 1.5c.7 5.6 4.9 9.8 10.5 10.5-5.6.7-9.8 4.9-10.5 10.5-.7-5.6-4.9-9.8-10.5-10.5C7.1 11.3 11.3 7.1 12 1.5z"
+              />
+            </svg>
+
+            {/* Glittering 4-point star — upper right */}
+            <svg
+              viewBox="0 0 24 24"
+              className="guide-glitter absolute top-1 -right-0.5 w-2.5 h-2.5 text-[#ff6b63] drop-shadow-[0_0_6px_rgba(255,44,33,0.95)] [animation-delay:0.75s]"
+            >
+              <path
+                fill="currentColor"
+                d="M12 1.5c.7 5.6 4.9 9.8 10.5 10.5-5.6.7-9.8 4.9-10.5 10.5-.7-5.6-4.9-9.8-10.5-10.5C7.1 11.3 11.3 7.1 12 1.5z"
+              />
+            </svg>
+
+            {/* Tiny glowing glint — left side beside circle */}
+            <span className="guide-glitter absolute left-0 bottom-2.5 w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_7px_2px_rgba(255,44,33,0.95)] [animation-delay:1.3s]" />
+
+            {/* Tiny glowing glint — bottom right */}
+            <span className="guide-glitter absolute bottom-1 right-1.5 w-1 h-1 rounded-full bg-[#ffaba6] shadow-[0_0_6px_2px_rgba(255,44,33,0.9)] [animation-delay:0.4s]" />
+          </div>
+        )}
+
         <button
           type="button"
           data-testid="studio-guide-trigger"
@@ -352,7 +403,7 @@ export function StudioGuideWidget({ onOpenBrief, hidden = false }: StudioGuideWi
           aria-label={open ? 'Close chat' : 'Chat to know us'}
           title={open ? 'Close chat' : 'Chat to know us'}
           onClick={() => setOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#0f0f0f]/95 border border-[#ff2c21]/80 text-[#f7f7f4] backdrop-blur-md shadow-[0_0_0_1px_rgba(255,44,33,0.32),0_0_20px_rgba(255,44,33,0.45),0_12px_30px_rgba(0,0,0,0.9)] transition-all duration-200 hover:border-[#ff2c21] hover:shadow-[0_0_0_1px_rgba(255,44,33,0.55),0_0_28px_rgba(255,44,33,0.68),0_14px_34px_rgba(0,0,0,0.94)] hover:scale-105 active:scale-95"
+          className="relative z-10 inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#0f0f0f]/95 border border-[#ff2c21]/80 text-[#f7f7f4] backdrop-blur-md shadow-[0_0_0_1px_rgba(255,44,33,0.32),0_0_20px_rgba(255,44,33,0.45),0_12px_30px_rgba(0,0,0,0.9)] transition-all duration-200 hover:border-[#ff2c21] hover:shadow-[0_0_0_1px_rgba(255,44,33,0.55),0_0_28px_rgba(255,44,33,0.68),0_14px_34px_rgba(0,0,0,0.94)] hover:scale-105 active:scale-95"
         >
           {open ? (
             <X className="w-4 h-4 text-white" />
